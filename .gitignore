@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.next-test-provider/
+.env*
+!.env.example
+test-results/
+playwright-report/
+.artifacts/
+*.tsbuildinfo
+.vercel/
+# Unrelated course material stays outside the application repository.
+build_notebook.py
+TP1_Rotten_Tomatoes.ipynb
+Guide  TP1 - Share.docx

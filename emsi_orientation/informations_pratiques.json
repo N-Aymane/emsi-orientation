@@ -1,0 +1,105 @@
+{
+  "consulte_le": "2026-11-16",
+  "parcours": {
+    "source_ids": [
+      "GI",
+      "GC",
+      "CURSUS"
+    ],
+    "preparatoire_ans": 2,
+    "cycle_ingenieur_ans": 3,
+    "total_ans": 5
+  },
+  "villes": {
+    "source_ids": [
+      "CAMPUS",
+      "ACCUEIL"
+    ],
+    "valeur": [
+      "Casablanca",
+      "Rabat",
+      "Marrakech",
+      "Tanger",
+      "Fès",
+      "Agadir"
+    ]
+  },
+  "nombre_sites": {
+    "source_ids": [
+      "CAMPUS",
+      "ACCUEIL"
+    ],
+    "valeur": null,
+    "statut": "contradiction",
+    "valeurs_publiees": [
+      20,
+      21
+    ]
+  },
+  "frais": {
+    "source_ids": [
+      "FRAIS"
+    ],
+    "devise": "MAD",
+    "annee_application": null,
+    "statut": "publie_a_confirmer",
+    "preparatoire": {
+      "inscription_annuelle": 3000,
+      "scolarite_annuelle": 40500,
+      "scolarite_trimestre": 13500
+    },
+    "ingenieur": {
+      "inscription_annuelle": 3000,
+      "scolarite_annuelle": 44100,
+      "scolarite_trimestre": 14700
+    },
+    "inclut_logement_transport": null
+  },
+  "bourse_merite": {
+    "source_ids": [
+      "FRAIS"
+    ],
+    "acces": "première année",
+    "pieces_annoncees": [
+      "bac de l’année en cours avec mention Très Bien, copie certifiée",
+      "bulletins des deux années du bac, copies certifiées",
+      "lettre manuscrite"
+    ],
+    "montant": null,
+    "statut": "a_confirmer",
+    "limite": "La page énumère cinq villes et omet Agadir."
+  },
+  "admission": {
+    "source_ids": [
+      "CANDIDATURE"
+    ],
+    "url": "https://emsi.ma/candidature/",
+    "series_bac_acceptees": null,
+    "seuils_notes": null,
+    "passerelles": null,
+    "dates_limites": null
+  },
+  "accreditation": {
+    "source_ids": [
+      "MINISTERE"
+    ],
+    "statut": "exemples_documentaires_non_exhaustifs",
+    "exemples": [
+      {
+        "ville": "Rabat",
+        "filiere": "GI",
+        "duree_ans": 3,
+        "debut": "2024/2025",
+        "fin": "2026/2027"
+      },
+      {
+        "ville": "Casablanca",
+        "filiere": "IIR",
+        "duree_ans": 3,
+        "debut": "2024/2025",
+        "fin": "2026/2027"
+      }
+    ],
+    "limite": "Le document comporte des périodes anciennes. Ne pas extrapoler à tous les campus, aux préparatoires ou à la rentrée suivante. Rechercher les arrêtés modificatifs."
+  }
+}

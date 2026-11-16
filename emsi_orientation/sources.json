@@ -1,0 +1,146 @@
+[
+  {
+    "id": "GI",
+    "titre": "Génie industriel",
+    "url": "https://emsi.ma/genie-industriel/",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "GC",
+    "titre": "Génie civil et BTP",
+    "url": "https://emsi.ma/genie-civil-batiments-et-travaux-publics-btp/",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "IIR",
+    "titre": "Informatique et réseaux",
+    "url": "https://emsi.ma/ingenierie-informatique-et-reseaux/",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "GESI",
+    "titre": "Génie électrique et systèmes intelligents",
+    "url": "https://emsi.ma/genie-electrique-et-systemes-intelligents/",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "IAII",
+    "titre": "Automatisme et informatique industrielle",
+    "url": "https://emsi.ma/ingenierie-automatisme-et-informatique-industrielle/",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "GF",
+    "titre": "Génie financier",
+    "url": "https://emsi.ma/genie-financier/",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "CURSUS",
+    "titre": "Cursus",
+    "url": "https://emsi.ma/cursus-des-etudes/",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "FRAIS",
+    "titre": "Frais et financement",
+    "url": "https://emsi.ma/frais-et-financement/",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "CAMPUS",
+    "titre": "Campus",
+    "url": "https://emsi.ma/campus/",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "ACCUEIL",
+    "titre": "Accueil",
+    "url": "https://emsi.ma/",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "CANDIDATURE",
+    "titre": "Candidature",
+    "url": "https://emsi.ma/candidature/",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "MINISTERE",
+    "titre": "Liste ministérielle des filières accréditées",
+    "url": "https://www.enssup.gov.ma/storage/enssup_prive_etudiant/Liste%20des%20fili%C3%A8res%20accr%C3%A9dit%C3%A9es%20des%20universit%C3%A9s%20priv%C3%A9es.pdf",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "QWEN35",
+    "titre": "Qwen3.5-9B",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "QWEN3",
+    "titre": "Qwen3-8B",
+    "url": "https://huggingface.co/Qwen/Qwen3-8B",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "MINISTRAL",
+    "titre": "Ministral 3 8B Instruct",
+    "url": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  },
+  {
+    "id": "TRL",
+    "titre": "SFT Trainer",
+    "url": "https://huggingface.co/docs/trl/sft_trainer",
+    "consulte_le": "2026-11-16",
+    "nature": "source_primaire",
+    "methode": "consultation_web_et_synthese_manuelle",
+    "limite": "Information publiée, sans garantie de mise à jour; vérifier la période de validité."
+  }
+]

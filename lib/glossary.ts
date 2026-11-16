@@ -1,0 +1,98 @@
+export const glossary = [
+  [
+    'geotechnique',
+    'geotechnics soil foundations',
+    'Étude des sols et de leur interaction avec les fondations. Pour commencer : forces, pression et propriétés des matériaux. Exemple : comparer deux sols pour supporter un bâtiment.',
+    'Study of soil and its interaction with foundations. Start with forces, pressure and material properties. Example: comparing soils beneath a building.',
+  ],
+  [
+    'BIM',
+    'building information modeling construction',
+    'Maquette numérique qui relie la géométrie d’un ouvrage à ses informations. Pour commencer : dessin, lecture de plans et travail en équipe. Exemple : repérer un conflit entre une poutre et une canalisation.',
+    'A digital model linking building geometry with information. Start with drawing, reading plans and teamwork. Example: detecting a clash between a beam and a pipe.',
+  ],
+  [
+    'supply chain',
+    'logistique logistics approvisionnement',
+    'Organisation des flux de matières et d’informations entre fournisseurs, production et clients. Pour commencer : tableaux, proportions et raisonnement sur les délais.',
+    'Coordination of material and information flows between suppliers, production and customers. Start with tables, proportions and reasoning about lead times.',
+  ],
+  [
+    'Lean',
+    'production optimisation bottleneck goulot',
+    'Démarche d’amélioration des processus visant notamment à réduire les gaspillages. Exemple : observer les déplacements inutiles sur une ligne de production.',
+    'An approach to process improvement that includes reducing waste. Example: observing unnecessary movement on a production line.',
+  ],
+  [
+    'machine learning',
+    'apprentissage automatique intelligence artificielle donnees data IA',
+    'Méthodes qui apprennent des régularités à partir de données. Bases utiles : programmation, statistiques et algèbre. Exemple : prévoir une consommation à partir de mesures historiques.',
+    'Methods that learn patterns from data. Useful foundations: programming, statistics and algebra. Example: predicting consumption from historical measurements.',
+  ],
+  [
+    'cybersecurite',
+    'cybersecurity security reseaux networks',
+    'Protection des systèmes, des réseaux et des données. Bases utiles : systèmes d’exploitation, réseaux et programmation. Exemple : comprendre pourquoi une authentification forte protège un compte.',
+    'Protecting systems, networks and data. Useful foundations: operating systems, networking and programming. Example: understanding how strong authentication protects an account.',
+  ],
+  [
+    'automate PLC',
+    'automation automatisme ladder capteur sensor SCADA',
+    'Ordinateur industriel qui lit des entrées et commande des sorties selon un programme. Bases utiles : logique et circuits. Exemple : arrêter un convoyeur lorsqu’un obstacle est détecté.',
+    'An industrial computer reading inputs and controlling outputs according to a program. Useful foundations: logic and circuits. Example: stopping a conveyor when an obstacle is detected.',
+  ],
+  [
+    'electronique de puissance',
+    'power electronics electricite energy energie GESI',
+    'Conversion et commande de l’énergie électrique par des composants électroniques. Bases utiles : tension, courant et circuits. Exemple : contrôler la vitesse d’un moteur.',
+    'Conversion and control of electrical energy using electronic components. Useful foundations: voltage, current and circuits. Example: controlling motor speed.',
+  ],
+  [
+    'actuariat',
+    'actuarial assurance insurance probabilites risque risk finance',
+    'Utilisation de probabilités et de statistiques pour étudier des risques, notamment en assurance. Exemple : estimer le coût moyen d’un ensemble de sinistres.',
+    'Using probability and statistics to study risks, particularly in insurance. Example: estimating the average cost of a set of claims.',
+  ],
+  [
+    'hydraulique',
+    'hydraulics water eau assainissement',
+    'Étude des liquides au repos et en mouvement. Bases utiles : pression, débit et conservation. Exemple : dimensionner de façon pédagogique un réseau d’eau.',
+    'Study of liquids at rest and in motion. Useful foundations: pressure, flow and conservation. Example: studying a simplified water network.',
+  ],
+  [
+    'structures',
+    'structure concrete beton mecanique mechanics',
+    'Étude de la façon dont les ouvrages résistent aux charges. Bases utiles : forces, équilibre et géométrie. Exemple : comparer la flexion de deux poutres.',
+    'Study of how structures resist loads. Useful foundations: forces, equilibrium and geometry. Example: comparing the bending of two beams.',
+  ],
+  [
+    'programmation',
+    'programming logiciel software algorithmique algorithme devops cloud',
+    'Écriture d’instructions précises pour qu’un ordinateur résolve un problème. Pour commencer : variables, conditions, boucles et tests. Exemple : chercher une erreur dans un petit programme.',
+    'Writing precise instructions for a computer to solve a problem. Start with variables, conditions, loops and tests. Example: finding an error in a small program.',
+  ],
+  [
+    'comptabilite audit',
+    'accounting fiscalite corporate finance investissement investment',
+    'La comptabilité décrit les opérations financières; l’audit examine des informations selon un cadre défini. Bases utiles : calcul, tableaux et lecture attentive.',
+    'Accounting records financial transactions; auditing examines information against a defined framework. Useful foundations: arithmetic, tables and careful reading.',
+  ],
+  [
+    'ERP MES',
+    'gestion production maintenance qualite QHSE',
+    'Un ERP relie des fonctions de gestion; un MES suit l’exécution de la production. Les fonctions exactes dépendent du logiciel. Exemple : relier une commande au suivi de fabrication.',
+    'An ERP links business management functions; an MES monitors production execution. Exact features depend on the software. Example: linking an order to manufacturing progress.',
+  ],
+  [
+    'SIG topographie',
+    'GIS surveying routes ponts bridges civil',
+    'Un SIG organise des informations géographiques; la topographie mesure et représente le terrain. Bases utiles : géométrie, coordonnées et lecture de cartes.',
+    'A GIS organises geographic information; surveying measures and represents terrain. Useful foundations: geometry, coordinates and map reading.',
+  ],
+  [
+    'statistiques probabilites',
+    'statistics probability mathematiques maths stochastique',
+    'Les probabilités modélisent l’incertitude; les statistiques décrivent les données et aident à tirer des conclusions. Exemple : comparer une moyenne et sa variabilité.',
+    'Probability models uncertainty; statistics describes data and helps draw conclusions. Example: comparing an average and its variability.',
+  ],
+] as const;

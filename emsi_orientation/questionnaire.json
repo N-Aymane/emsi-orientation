@@ -1,0 +1,97 @@
+{
+  "statut": "prototype_editorial_non_psychometrique",
+  "echelle": {
+    "0": "aucun intérêt",
+    "4": "fort intérêt",
+    "null": "pas encore expérimenté"
+  },
+  "questions": [
+    {
+      "id": "activites",
+      "question": "Quelles activités te donnent envie de continuer, même quand elles deviennent difficiles ?",
+      "type": "texte"
+    },
+    {
+      "id": "construction",
+      "question": "Aimerais-tu concevoir des bâtiments, ponts ou réseaux d’eau ?",
+      "type": "echelle_0_4"
+    },
+    {
+      "id": "optimisation",
+      "question": "Aimerais-tu améliorer la production, la qualité ou la logistique d’une organisation ?",
+      "type": "echelle_0_4"
+    },
+    {
+      "id": "logiciel",
+      "question": "Aimerais-tu créer et déboguer des logiciels ?",
+      "type": "echelle_0_4"
+    },
+    {
+      "id": "donnees",
+      "question": "Aimerais-tu analyser des données et expérimenter des modèles ?",
+      "type": "echelle_0_4"
+    },
+    {
+      "id": "energie",
+      "question": "Aimerais-tu travailler sur l’électricité, les énergies renouvelables ou les réseaux électriques ?",
+      "type": "echelle_0_4"
+    },
+    {
+      "id": "automates",
+      "question": "Aimerais-tu programmer des machines et comprendre leurs capteurs ?",
+      "type": "echelle_0_4"
+    },
+    {
+      "id": "finance",
+      "question": "Aimerais-tu analyser des investissements, des comptes et des risques financiers ?",
+      "type": "echelle_0_4"
+    },
+    {
+      "id": "experiences",
+      "question": "Quels projets ou expériences te permettent de juger ces intérêts ?",
+      "type": "texte"
+    },
+    {
+      "id": "matieres",
+      "question": "Quelles matières aimes-tu, et lesquelles souhaites-tu renforcer ?",
+      "type": "texte"
+    },
+    {
+      "id": "cadre",
+      "question": "Préfères-tu explorer le terrain, le laboratoire, le bureau, ou plusieurs environnements ?",
+      "type": "texte"
+    },
+    {
+      "id": "niveau",
+      "question": "Quel est ton niveau actuel et ta série de bac ou ton diplôme ?",
+      "type": "texte"
+    },
+    {
+      "id": "ville",
+      "question": "Dans quelles villes pourrais-tu étudier ?",
+      "type": "texte"
+    },
+    {
+      "id": "budget",
+      "question": "Quel budget annuel peux-tu envisager, logement et transport compris ?",
+      "type": "nombre_optionnel"
+    },
+    {
+      "id": "mobilite",
+      "question": "As-tu des contraintes de mobilité ou des besoins d’aménagement à prendre en compte ?",
+      "type": "texte_optionnel"
+    },
+    {
+      "id": "incertitudes",
+      "question": "Qu’aimerais-tu tester avant de choisir ?",
+      "type": "texte"
+    }
+  ],
+  "regles": [
+    "Proposer deux ou trois pistes et expliquer les réponses qui les motivent.",
+    "Une réponse absente ne vaut pas zéro.",
+    "Séparer intérêt, préparation scolaire et faisabilité.",
+    "Ne pas présenter le score comme une probabilité de réussite.",
+    "Une note scolaire seule ne permet pas d’exclure une filière."
+  ]
+}

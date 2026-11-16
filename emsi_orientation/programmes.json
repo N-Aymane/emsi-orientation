@@ -1,0 +1,344 @@
+[
+  {
+    "id": "GC",
+    "nom": "Génie Civil, Bâtiments et Travaux Publics",
+    "etablissement": "EMSI",
+    "pays": "Maroc",
+    "langue_fiche": "fr",
+    "source_ids": [
+      "GC"
+    ],
+    "consulte_le": "2026-11-16",
+    "statut": "publie_par_emsi",
+    "competences": [
+      "structures",
+      "béton armé",
+      "géotechnique",
+      "hydraulique",
+      "matériaux",
+      "BIM",
+      "gestion de chantier"
+    ],
+    "themes_et_outils": [
+      "mathématiques appliquées",
+      "mécanique",
+      "dessin assisté par ordinateur",
+      "routes et ponts",
+      "topographie",
+      "assainissement",
+      "SIG"
+    ],
+    "debouches_annonces": [
+      "ingénieur structures",
+      "ingénieur travaux",
+      "ingénieur géotechnique",
+      "coordinateur BIM"
+    ],
+    "options_annoncees": [],
+    "campus_disponibles": null,
+    "conditions_admission": null,
+    "langues_enseignement": null,
+    "volumes_horaires": null,
+    "accreditation_actuelle": null,
+    "orientation_editoriale": {
+      "statut": "hypothese_a_valider_avec_conseiller",
+      "interets": [
+        "construction",
+        "infrastructures",
+        "modélisation spatiale",
+        "chantiers"
+      ],
+      "question": "Comparer le plaisir de concevoir un ouvrage à celui de suivre son exécution sur chantier."
+    },
+    "limites": [
+      "Les thèmes ne constituent pas une maquette pédagogique exhaustive.",
+      "Un débouché annoncé ne garantit ni recrutement ni salaire.",
+      "Disponibilité par campus et année à confirmer."
+    ]
+  },
+  {
+    "id": "GI",
+    "nom": "Génie Industriel",
+    "etablissement": "EMSI",
+    "pays": "Maroc",
+    "langue_fiche": "fr",
+    "source_ids": [
+      "GI"
+    ],
+    "consulte_le": "2026-11-16",
+    "statut": "publie_par_emsi",
+    "competences": [
+      "production",
+      "supply chain",
+      "maintenance",
+      "QHSE",
+      "amélioration continue",
+      "automatisation"
+    ],
+    "themes_et_outils": [
+      "Lean Management",
+      "ERP",
+      "MES",
+      "Arena",
+      "Matlab",
+      "IoT",
+      "IA industrielle",
+      "gestion de projet"
+    ],
+    "debouches_annonces": [
+      "ingénieur production ou méthodes",
+      "ingénieur supply chain",
+      "ingénieur maintenance",
+      "responsable qualité"
+    ],
+    "options_annoncees": [],
+    "campus_disponibles": null,
+    "conditions_admission": null,
+    "langues_enseignement": null,
+    "volumes_horaires": null,
+    "accreditation_actuelle": null,
+    "orientation_editoriale": {
+      "statut": "hypothese_a_valider_avec_conseiller",
+      "interets": [
+        "optimisation",
+        "logistique",
+        "organisation",
+        "processus industriels"
+      ],
+      "question": "Explorer si la personne préfère améliorer une organisation industrielle ou programmer directement les équipements."
+    },
+    "limites": [
+      "Les thèmes ne constituent pas une maquette pédagogique exhaustive.",
+      "Un débouché annoncé ne garantit ni recrutement ni salaire.",
+      "Disponibilité par campus et année à confirmer."
+    ]
+  },
+  {
+    "id": "IIR",
+    "nom": "Ingénierie Informatique et Réseaux",
+    "etablissement": "EMSI",
+    "pays": "Maroc",
+    "langue_fiche": "fr",
+    "source_ids": [
+      "IIR"
+    ],
+    "consulte_le": "2026-11-16",
+    "statut": "publie_par_emsi",
+    "competences": [
+      "développement logiciel",
+      "IA et données",
+      "cybersécurité",
+      "réseaux",
+      "cloud"
+    ],
+    "themes_et_outils": [
+      "Python",
+      "Java",
+      "C++",
+      "SQL et NoSQL",
+      "DevOps",
+      "machine learning",
+      "sécurité des systèmes"
+    ],
+    "debouches_annonces": [
+      "ingénieur logiciel",
+      "data scientist",
+      "ingénieur cybersécurité",
+      "ingénieur DevOps"
+    ],
+    "options_annoncees": [
+      "Intelligence Artificielle et Sciences des Données",
+      "Cybersécurité et Infrastructures Réseaux",
+      "Développement Digital et Systèmes d’Information"
+    ],
+    "campus_disponibles": null,
+    "conditions_admission": null,
+    "langues_enseignement": null,
+    "volumes_horaires": null,
+    "accreditation_actuelle": null,
+    "orientation_editoriale": {
+      "statut": "hypothese_a_valider_avec_conseiller",
+      "interets": [
+        "programmation",
+        "données",
+        "sécurité numérique",
+        "création de logiciels"
+      ],
+      "question": "Distinguer le goût pour coder, analyser des données et sécuriser des systèmes."
+    },
+    "limites": [
+      "Les thèmes ne constituent pas une maquette pédagogique exhaustive.",
+      "Un débouché annoncé ne garantit ni recrutement ni salaire.",
+      "Disponibilité par campus et année à confirmer."
+    ]
+  },
+  {
+    "id": "GESI",
+    "nom": "Génie Électrique et Systèmes Intelligents",
+    "etablissement": "EMSI",
+    "pays": "Maroc",
+    "langue_fiche": "fr",
+    "source_ids": [
+      "GESI"
+    ],
+    "consulte_le": "2026-11-16",
+    "statut": "publie_par_emsi",
+    "competences": [
+      "installations électriques",
+      "réseaux électriques",
+      "énergies renouvelables",
+      "systèmes embarqués",
+      "automatisation"
+    ],
+    "themes_et_outils": [
+      "machines électriques",
+      "électronique de puissance",
+      "robotique",
+      "capteurs",
+      "stockage énergétique",
+      "Matlab",
+      "TIA Portal",
+      "PVsyst"
+    ],
+    "debouches_annonces": [
+      "ingénieur efficacité énergétique",
+      "ingénieur systèmes embarqués",
+      "ingénieur instrumentation",
+      "spécialiste smart grids"
+    ],
+    "options_annoncees": [],
+    "campus_disponibles": null,
+    "conditions_admission": null,
+    "langues_enseignement": null,
+    "volumes_horaires": null,
+    "accreditation_actuelle": null,
+    "orientation_editoriale": {
+      "statut": "hypothese_a_valider_avec_conseiller",
+      "interets": [
+        "électricité",
+        "énergie",
+        "physique appliquée",
+        "systèmes connectés"
+      ],
+      "question": "Vérifier si l’énergie et les réseaux électriques intéressent davantage que le contrôle des machines."
+    },
+    "limites": [
+      "Les thèmes ne constituent pas une maquette pédagogique exhaustive.",
+      "Un débouché annoncé ne garantit ni recrutement ni salaire.",
+      "Disponibilité par campus et année à confirmer."
+    ]
+  },
+  {
+    "id": "IAII",
+    "nom": "Ingénierie Automatisme et Informatique Industrielle",
+    "etablissement": "EMSI",
+    "pays": "Maroc",
+    "langue_fiche": "fr",
+    "source_ids": [
+      "IAII"
+    ],
+    "consulte_le": "2026-11-16",
+    "statut": "publie_par_emsi",
+    "competences": [
+      "contrôle-commande",
+      "programmation d’automates",
+      "supervision",
+      "réseaux industriels",
+      "électronique industrielle"
+    ],
+    "themes_et_outils": [
+      "PLC",
+      "SCADA",
+      "Modbus",
+      "Profibus",
+      "Ethernet/IP",
+      "Ladder",
+      "C et C++",
+      "Python",
+      "microcontrôleurs",
+      "FPGA",
+      "IoT"
+    ],
+    "debouches_annonces": [],
+    "options_annoncees": [],
+    "campus_disponibles": null,
+    "conditions_admission": null,
+    "langues_enseignement": null,
+    "volumes_horaires": null,
+    "accreditation_actuelle": null,
+    "orientation_editoriale": {
+      "statut": "hypothese_a_valider_avec_conseiller",
+      "interets": [
+        "machines",
+        "programmation matérielle",
+        "automatisation",
+        "capteurs"
+      ],
+      "question": "Proposer une découverte de la programmation d’automates pour tester cet intérêt."
+    },
+    "limites": [
+      "Les thèmes ne constituent pas une maquette pédagogique exhaustive.",
+      "Un débouché annoncé ne garantit ni recrutement ni salaire.",
+      "Disponibilité par campus et année à confirmer."
+    ]
+  },
+  {
+    "id": "GF",
+    "nom": "Génie Financier",
+    "etablissement": "EMSI",
+    "pays": "Maroc",
+    "langue_fiche": "fr",
+    "source_ids": [
+      "GF"
+    ],
+    "consulte_le": "2026-11-16",
+    "statut": "publie_par_emsi",
+    "competences": [
+      "modélisation financière",
+      "analyse des risques",
+      "finance d’entreprise",
+      "actuariat",
+      "analyse de données"
+    ],
+    "themes_et_outils": [
+      "probabilités",
+      "statistiques",
+      "comptabilité",
+      "audit",
+      "fiscalité",
+      "Python",
+      "fintech",
+      "calcul stochastique"
+    ],
+    "debouches_annonces": [
+      "analyste financier",
+      "analyste risques",
+      "ingénieur financier",
+      "chargé d’études statistiques"
+    ],
+    "options_annoncees": [
+      "Ingénierie et Corporate Finance",
+      "Actuariat et Finance"
+    ],
+    "campus_disponibles": null,
+    "conditions_admission": null,
+    "langues_enseignement": null,
+    "volumes_horaires": null,
+    "accreditation_actuelle": null,
+    "orientation_editoriale": {
+      "statut": "hypothese_a_valider_avec_conseiller",
+      "interets": [
+        "finance",
+        "économie",
+        "analyse quantitative",
+        "risques"
+      ],
+      "question": "Comparer l’intérêt pour les chiffres financiers à celui pour les systèmes physiques ou informatiques."
+    },
+    "limites": [
+      "Les thèmes ne constituent pas une maquette pédagogique exhaustive.",
+      "Un débouché annoncé ne garantit ni recrutement ni salaire.",
+      "Disponibilité par campus et année à confirmer."
+    ]
+  }
+]
