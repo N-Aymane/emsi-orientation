@@ -35,7 +35,10 @@ export async function guard(req: Request, budget = 30) {
     token;
   const key = createHmac(
     'sha256',
-    process.env.UPSTASH_REDIS_REST_TOKEN || process.env.AI_API_KEY || 'local-dev',
+    process.env.RATE_LIMIT_SECRET ||
+      process.env.UPSTASH_REDIS_REST_TOKEN ||
+      process.env.AI_API_KEY ||
+      'local-dev',
   )
     .update(address)
     .digest('hex');
@@ -50,17 +53,17 @@ export async function guard(req: Request, budget = 30) {
     process.env.NODE_ENV === 'production' &&
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY &&
-    process.env.AI_API_KEY
+    process.env.RATE_LIMIT_SECRET
   ) {
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/rpc/orientation_consume_request_limit`,
+      `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/rpc/orientation_consume_request_budget`,
       {
         method: 'POST',
         headers: {
           apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ p_bucket_key: key }),
+        body: JSON.stringify({ p_bucket_key: key, p_token: process.env.RATE_LIMIT_SECRET }),
         cache: 'no-store',
         signal: AbortSignal.timeout(5000),
       },
