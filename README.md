@@ -2,6 +2,8 @@
 
 Application Next.js bilingue pour découvrir six filières à travers des missions interactives, un bilan d’intérêts et un chatbot documentaire. Projet indépendant, sans affiliation officielle revendiquée.
 
+Production : [emsi-orientation.vercel.app](https://emsi-orientation.vercel.app). Code : dépôt GitHub privé `N-Aymane/emsi-orientation`.
+
 ## Démarrage
 
 Node.js 24 et npm. Depuis ce dossier :
@@ -45,6 +47,8 @@ L’invité garde un brouillon local. Après connexion, « Sauvegarder » import
 ## Déploiement Vercel
 
 Importer ce dépôt comme projet Next.js, répertoire racine actuel, Node 24. Configurer les variables de `.env.example`, dont les secrets IA, Supabase et `APP_URL`. Exécuter `supabase/rate-limit.sql` pour la limitation partagée des requêtes dans le projet Supabase existant. Si `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN` sont renseignés, Redis devient prioritaire. En production, une panne du limiteur refuse la requête; la mémoire locale n’est utilisée qu’en développement.
+
+Pour une nouvelle installation, générer un secret aléatoire `RATE_LIMIT_SECRET`, l’enregistrer dans `.env.local` et dans les variables Vercel, puis exécuter `node scripts/rate-limit-config.mjs`. Appliquer le SQL produit dans le projet Supabase après la migration. Il contient uniquement l’empreinte du secret. La RPC de budget exige ce secret applicatif et ne permet pas de lire les compteurs ou les conversations.
 
 Build : `npm run build -- --webpack`. Les fonctions utilisent Node.js et le chatbot autorise au maximum 60 secondes d’exécution, avec une interruption du fournisseur à 45 secondes. Le modèle n’est pas chargé dans une fonction Vercel. Ne pas déployer les données d’essai ni des secrets.
 

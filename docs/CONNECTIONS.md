@@ -23,8 +23,9 @@ Configuration locale effectuée le 16 novembre 2026. Les clés restent dans `.en
 - Test transactionnel : un utilisateur fictif peut écrire et lire sa conversation; un autre ne peut ni la lire, ni la modifier, ni la supprimer, ni insérer au nom du propriétaire. La transaction a été annulée : zéro utilisateur ou conversation de test conservé.
 - Audit de sécurité Supabase : aucune alerte au moment du contrôle.
 - Auth email activée; aucune vérification par envoi d’email n’a été effectuée.
-- Site URL : `http://localhost:3000`.
+- Site URL : `https://emsi-orientation.vercel.app` (production déployée).
 - Retour autorisé enregistré : `http://localhost:3000/auth/callback`.
+- Retour de production autorisé : `https://emsi-orientation.vercel.app/auth/callback`.
 - `/api/config` retourne `ai: true` et `auth: true`. L’accès REST anonyme aux conversations est rejeté avec HTTP 401.
 
 ## Configuration restante
