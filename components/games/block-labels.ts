@@ -1,0 +1,28 @@
+export const labels = {
+  fr: {
+    forward: 'Avancer',
+    left: 'Tourner à gauche',
+    right: 'Tourner à droite',
+    collect: 'Collecter',
+    merge: 'Tri fusion',
+    bubble: 'Tri à bulles',
+    repeat: 'Répéter',
+    while_clear: 'Tant que la voie est libre',
+    until_goal: 'Jusqu’à l’arrivée',
+    if_clear: 'Si la voie est libre',
+    if_sample: 'Si une donnée est présente',
+  },
+  en: {
+    forward: 'Move forward',
+    left: 'Turn left',
+    right: 'Turn right',
+    collect: 'Collect',
+    merge: 'Merge sort',
+    bubble: 'Bubble sort',
+    repeat: 'Repeat',
+    while_clear: 'While path is clear',
+    until_goal: 'Until goal',
+    if_clear: 'If path is clear',
+    if_sample: 'If data is present',
+  },
+};

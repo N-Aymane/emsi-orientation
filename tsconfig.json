@@ -29,7 +29,11 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     ".next-test-provider/types/**/*.ts",
-    ".next-test-provider/dev/types/**/*.ts"
+    ".next-test-provider/dev/types/**/*.ts",
+    ".next-e2e/types/**/*.ts",
+    ".next-e2e/dev/types/**/*.ts",
+    ".next-build-check/types/**/*.ts",
+    ".next-build-check/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }

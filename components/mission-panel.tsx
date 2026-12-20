@@ -9,8 +9,48 @@ import {
 } from '@phosphor-icons/react';
 import type { Locale, MissionAttempt, StudentProfile } from '@/lib/contracts';
 import { missions, type Mission } from '@/lib/missions';
+import { SoftwareMission } from './games/software-mission';
+import type { GameSubmission } from '@/lib/games/logicflow';
+import type { TrussSubmission } from '@/lib/games/truss';
+import { CivilMission } from './games/civil-mission';
+import type { FactorySubmission } from '@/lib/games/factory';
+import { IndustrialMission } from './games/industrial-mission';
+import type { CircuitSubmission } from '@/lib/games/circuit';
+import { ElectricalMission } from './games/electrical-mission';
+import type { AutomationSubmission } from '@/lib/games/automation';
+import { AutomationMission } from './games/automation-mission';
+import type { FinanceSubmission } from '@/lib/games/finance';
+import { FinanceMission } from './games/finance-mission';
+type PanelProps = {
+  mission: Mission;
+  profile: StudentProfile;
+  previous?: MissionAttempt;
+  draft?: GameSubmission;
+  onDraft?: (draft: GameSubmission) => void;
+  trussDraft?: TrussSubmission;
+  onTrussDraft?: (draft: TrussSubmission) => void;
+  factoryDraft?: FactorySubmission;
+  onFactoryDraft?: (draft: FactorySubmission) => void;
+  circuitDraft?: CircuitSubmission;
+  onCircuitDraft?: (draft: CircuitSubmission) => void;
+  automationDraft?: AutomationSubmission;
+  onAutomationDraft?: (draft: AutomationSubmission) => void;
+  financeDraft?: FinanceSubmission;
+  onFinanceDraft?: (draft: FinanceSubmission) => void;
+  onComplete: (a: MissionAttempt) => void;
+  onSkip: () => void;
+};
+export function MissionPanel(props: PanelProps) {
+  if (props.mission.id === 'IIR') return <SoftwareMission {...props} />;
+  if (props.mission.id === 'GC') return <CivilMission {...props} />;
+  if (props.mission.id === 'GI') return <IndustrialMission {...props} />;
+  if (props.mission.id === 'GESI') return <ElectricalMission {...props} />;
+  if (props.mission.id === 'IAII') return <AutomationMission {...props} />;
+  if (props.mission.id === 'GF') return <FinanceMission {...props} />;
+  return <ClassicMissionPanel {...props} />;
+}
 type Feedback = { success: boolean; detail: string; explanation: string };
-export function MissionPanel({
+function ClassicMissionPanel({
   mission,
   profile,
   previous,

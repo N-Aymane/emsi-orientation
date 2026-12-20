@@ -1,4 +1,10 @@
 import { z } from 'zod';
+import { GameSubmission } from './games/logicflow';
+import { TrussSubmission } from './games/truss';
+import { FactorySubmission } from './games/factory';
+import { CircuitSubmission } from './games/circuit';
+import { AutomationSubmission } from './games/automation';
+import { FinanceSubmission } from './games/finance';
 export const domainIds = ['GC', 'GI', 'IIR', 'GESI', 'IAII', 'GF'] as const;
 export const Domain = z.enum(domainIds);
 export type DomainId = z.infer<typeof Domain>;
@@ -24,6 +30,12 @@ export const Attempt = z.object({
   helpUsed: z.boolean(),
   skipped: z.boolean(),
   reflection: Reflection,
+  game: GameSubmission.optional(),
+  truss: TrussSubmission.optional(),
+  factory: FactorySubmission.optional(),
+  circuit: CircuitSubmission.optional(),
+  automation: AutomationSubmission.optional(),
+  finance: FinanceSubmission.optional(),
 });
 export type MissionAttempt = z.infer<typeof Attempt>;
 export const Message = z.object({
@@ -58,6 +70,12 @@ export const Conversation = z.object({
   report: Report.nullable(),
   stage: z.enum(['profile', 'missions', 'report']),
   activeMission: Domain,
+  softwareDraft: GameSubmission.optional(),
+  trussDraft: TrussSubmission.optional(),
+  factoryDraft: FactorySubmission.optional(),
+  circuitDraft: CircuitSubmission.optional(),
+  automationDraft: AutomationSubmission.optional(),
+  financeDraft: FinanceSubmission.optional(),
   versions: z.object({
     corpus: z.string().max(60),
     missions: z.string().max(60),
@@ -65,7 +83,7 @@ export const Conversation = z.object({
   }),
 });
 export type Conversation = z.infer<typeof Conversation>;
-export const versions = { corpus: 'emsi-2026-11-16-v1', missions: '1', model: 'not-called' };
+export const versions = { corpus: 'emsi-2026-11-16-v1', missions: '7', model: 'not-called' };
 export function newConversation(): Conversation {
   return {
     id: crypto.randomUUID(),

@@ -1,6 +1,8 @@
 node_modules/
 .next/
 .next-test-provider/
+.next-e2e/
+.next-build-check/
 .env*
 !.env.example
 test-results/

@@ -1,9 +1,16 @@
 import { test, expect } from '@playwright/test';
+import { missions } from '../../lib/missions';
 test('Guest completes all missions, edits interests and switches language', async ({ page }) => {
   await page.goto('/explore');
   await page.getByLabel('Les activités qui te plaisent').fill('Construire et organiser');
   await page.getByRole('button', { name: 'Entrer dans l’atelier' }).click();
   for (let i = 0; i < 6; i++) {
+    await expect(
+      page.getByRole('heading', {
+        name: i === 2 ? 'LogicFlow Debugger' : missions[i].title.fr,
+        exact: true,
+      }),
+    ).toBeVisible();
     await page.getByRole('button', { name: 'Tester', exact: true }).click();
     await expect(page.locator('.feedback')).toBeVisible();
     await page.getByRole('button', { name: 'Parler de mon ressenti' }).click();

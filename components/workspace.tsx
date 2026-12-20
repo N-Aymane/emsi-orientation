@@ -726,10 +726,46 @@ export function Workspace() {
                     </section>
                   ) : session.stage === 'missions' ? (
                     <MissionPanel
-                      key={active.id + session.profile.level}
+                      key={session.id + active.id + session.profile.level}
                       mission={active}
                       profile={session.profile}
                       previous={session.attempts.find((a) => a.missionId === active.id)}
+                      draft={session.softwareDraft}
+                      trussDraft={session.trussDraft}
+                      factoryDraft={session.factoryDraft}
+                      circuitDraft={session.circuitDraft}
+                      automationDraft={session.automationDraft}
+                      financeDraft={session.financeDraft}
+                      onFinanceDraft={(financeDraft) =>
+                        setSession((current) =>
+                          current?.id === session.id ? { ...current, financeDraft } : current,
+                        )
+                      }
+                      onAutomationDraft={(automationDraft) =>
+                        setSession((current) =>
+                          current?.id === session.id ? { ...current, automationDraft } : current,
+                        )
+                      }
+                      onCircuitDraft={(circuitDraft) =>
+                        setSession((current) =>
+                          current?.id === session.id ? { ...current, circuitDraft } : current,
+                        )
+                      }
+                      onFactoryDraft={(factoryDraft) =>
+                        setSession((current) =>
+                          current?.id === session.id ? { ...current, factoryDraft } : current,
+                        )
+                      }
+                      onTrussDraft={(trussDraft) =>
+                        setSession((current) =>
+                          current?.id === session.id ? { ...current, trussDraft } : current,
+                        )
+                      }
+                      onDraft={(softwareDraft) =>
+                        setSession((current) =>
+                          current?.id === session.id ? { ...current, softwareDraft } : current,
+                        )
+                      }
                       onComplete={complete}
                       onSkip={() =>
                         complete({

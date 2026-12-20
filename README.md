@@ -4,6 +4,8 @@ Application Next.js bilingue pour découvrir six filières à travers des missio
 
 Production : [emsi-orientation.vercel.app](https://emsi-orientation.vercel.app). Code : dépôt GitHub privé `N-Aymane/emsi-orientation`.
 
+Les six missions proposent désormais les blocs [LogicFlow](docs/LOGICFLOW.md), un [treillis](docs/TRUSS.md), une [ligne de production](docs/FACTORY.md), un [circuit RC](docs/CIRCUIT.md), une [cellule de tri automatisée](docs/AUTOMATION.md) et un [portefeuille financier fictif](docs/FINANCE.md). La finance permet de comparer allocations, protection par option, frais et liquidité sur quatre scénarios de 128 trajectoires. Les performances techniques restent indépendantes du bilan d’intérêts.
+
 ## Démarrage
 
 Node.js 24 et npm. Depuis ce dossier :

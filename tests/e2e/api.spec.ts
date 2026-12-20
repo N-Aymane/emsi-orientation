@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { newConversation } from '../../lib/contracts';
-const base = 'http://localhost:3000';
+const base = 'http://localhost:3200';
 test('APIs validate input and require authentication for cloud data', async ({ request }) => {
   const invalid = await request.post(base + '/api/missions/evaluate', {
     data: { attempt: { answers: [999] } },
