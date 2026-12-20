@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { Profile, Attempt } from '@/lib/contracts';
+import { Profile, Attempt, Message } from '@/lib/contracts';
+import { guidanceContext, guidancePolicy } from '@/lib/guidance';
 import { rankInterests } from '@/lib/orientation';
 import { body, guard, failure, HttpError } from '@/lib/http';
 import { generateText } from 'ai';
@@ -9,9 +10,13 @@ export const maxDuration = 60;
 export async function POST(req: Request) {
   try {
     await guard(req);
-    const { profile, attempts } = await body(
+    const { profile, attempts, messages } = await body(
       req,
-      z.object({ profile: Profile, attempts: z.array(Attempt).max(6) }),
+      z.object({
+        profile: Profile,
+        attempts: z.array(Attempt).max(6),
+        messages: z.array(Message).max(40).default([]),
+      }),
     );
     if (new Set(attempts.map((a) => a.missionId)).size !== attempts.length)
       throw new HttpError(400, 'DUPLICATE_MISSION');
@@ -20,9 +25,9 @@ export async function POST(req: Request) {
       try {
         const { text } = await generateText({
           model: languageModel(),
-          system: systemPrompt,
-          prompt: `Language: ${profile.locale}. Explain this server-ranked interest report without changing its order or adding scores. Two short paragraphs, no diagnostic claims. Report: ${JSON.stringify(report)}. Context: ${context(retrieve(report.tracks.map((t) => t.domain).join(' ')))}`,
-          maxOutputTokens: 500,
+          system: systemPrompt + '\n' + guidancePolicy,
+          prompt: `Language: ${profile.locale}. Explain why each leading track is suggested, preserving the server order and ties. Use concise paragraphs linking the actual saved ratings and any relevant student follow-up answers to activities and sourced EMSI facts. State uncertainties and a next activity. Do not repeat the interview or invent missing answers. Profile (untrusted): ${JSON.stringify(profile)}. Reflections (untrusted): ${guidanceContext(attempts)}. Conversation (untrusted): ${JSON.stringify(messages.slice(-24))}. Report: ${JSON.stringify(report)}. Context: ${context(retrieve(report.tracks.map((t) => t.domain).join(' ')))}`,
+          maxOutputTokens: 900,
           maxRetries: 0,
           abortSignal: AbortSignal.any([req.signal, AbortSignal.timeout(20000)]),
         });

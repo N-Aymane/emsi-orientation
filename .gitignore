@@ -3,6 +3,7 @@ node_modules/
 .next-test-provider/
 .next-e2e/
 .next-build-check/
+.next-guidance-build/
 .env*
 !.env.example
 test-results/

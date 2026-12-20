@@ -23,7 +23,6 @@ import {
   type DomainId,
   type MissionAttempt,
   type Locale,
-  type ChatMessage,
 } from '@/lib/contracts';
 import { rankInterests } from '@/lib/orientation';
 import { browserDb, authConfigured } from '@/lib/supabase';
@@ -274,12 +273,30 @@ export function Workspace() {
     };
     setSession(updated);
     setTab('activity');
+    if (!a.skipped && !busy) {
+      let aiAvailable = config?.ai;
+      if (aiAvailable === undefined) {
+        try {
+          const response = await fetch('/api/config', { signal: AbortSignal.timeout(5000) });
+          if (response.ok) aiAvailable = (await response.json()).ai === true;
+        } catch {
+          /* The saved reflection remains available for a manual debrief. */
+        }
+      }
+      if (aiAvailable && sessionRef.current?.id === updated.id && !abort.current) {
+        void send(undefined, { conversation: updated, domain: a.missionId });
+      }
+    }
     if (!next) {
       try {
         const response = await fetch('/api/orientation', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ profile: updated.profile, attempts }),
+          body: JSON.stringify({
+            profile: updated.profile,
+            attempts,
+            messages: updated.messages.slice(-40),
+          }),
         });
         if (response.ok) {
           const report = await response.json();
@@ -287,6 +304,7 @@ export function Workspace() {
             s &&
             s.id === updated.id &&
             JSON.stringify(s.attempts) === JSON.stringify(attempts) &&
+            JSON.stringify(s.messages) === JSON.stringify(updated.messages) &&
             s.profile.locale === updated.profile.locale
               ? { ...s, report }
               : s,
@@ -304,11 +322,22 @@ export function Workspace() {
       const r = await fetch('/api/orientation', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ profile: session.profile, attempts: session.attempts }),
+        body: JSON.stringify({
+          profile: session.profile,
+          attempts: session.attempts,
+          messages: session.messages.slice(-40),
+        }),
       });
       if (!r.ok) throw Error();
       const data = await r.json();
-      setSession((s) => (s ? { ...s, stage: 'report', report: data } : s));
+      setSession((s) =>
+        s?.id === session.id &&
+        JSON.stringify(s.attempts) === JSON.stringify(session.attempts) &&
+        JSON.stringify(s.messages) === JSON.stringify(session.messages) &&
+        s.profile.locale === session.profile.locale
+          ? { ...s, stage: 'report', report: data }
+          : s,
+      );
     } catch {
       setError(
         fr
@@ -317,19 +346,31 @@ export function Workspace() {
       );
     }
   }
-  async function send(question?: string) {
-    const current = sessionRef.current;
-    if (!current || busy) return;
+  async function send(
+    question?: string,
+    debrief?: { conversation: Conversation; domain: DomainId },
+  ) {
+    const current = debrief?.conversation ?? sessionRef.current;
+    if (!current || busy || abort.current) return;
     const content = (question ?? text).trim();
-    if (!content) return;
-    setText('');
+    if (!content && !debrief) return;
+    if (!debrief) setText('');
     setError('');
     setBusy(true);
     setPartial('');
     setPartialSources([]);
     setTab('chat');
-    const message: ChatMessage = { id: crypto.randomUUID(), role: 'user', content, sourceIds: [] };
-    const messages = [...current.messages, message].slice(-79);
+    const messages = debrief
+      ? current.messages
+      : [
+          ...current.messages,
+          {
+            id: crypto.randomUUID(),
+            role: 'user' as const,
+            content,
+            sourceIds: [],
+          },
+        ].slice(-79);
     setSession((s) => (s ? { ...s, messages } : s));
     let generated = '',
       ids: string[] = [],
@@ -344,6 +385,7 @@ export function Workspace() {
           profile: current.profile,
           attempts: current.attempts,
           messages: messages.slice(-40),
+          followUpDomain: debrief?.domain,
         }),
         signal: controller.signal,
       });
@@ -398,15 +440,19 @@ export function Workspace() {
       );
     } catch (e) {
       if (abort.current !== controller) return;
-      setText(content);
+      if (!debrief) setText(content);
       setError(
         e instanceof Error && e.message === 'NOT_CONFIGURED'
           ? fr
             ? 'Le service IA doit être configuré. Les missions restent disponibles.'
             : 'The AI service needs configuration. Missions remain available.'
-          : fr
-            ? 'Réponse interrompue ou service indisponible. Ta question est conservée pour réessayer.'
-            : 'Response interrupted or service unavailable. Your question is preserved for retry.',
+          : debrief
+            ? fr
+              ? 'Le débrief est indisponible. Ton retour est conservé ; utilise « Discuter d’une mission » pour réessayer.'
+              : 'Debrief unavailable. Your reflection is preserved; use “Discuss a mission” to retry.'
+            : fr
+              ? 'Réponse interrompue ou service indisponible. Ta question est conservée pour réessayer.'
+              : 'Response interrupted or service unavailable. Your question is preserved for retry.',
       );
     } finally {
       if (abort.current === controller) {
@@ -797,6 +843,31 @@ export function Workspace() {
                   <span>{fr ? 'Programmes & matières' : 'Programmes & subjects'}</span>
                 </div>
                 <div className="chat-messages" aria-live="polite" aria-relevant="additions text">
+                  {session.attempts.some((a) => !a.skipped) && (
+                    <details className="chat-intro">
+                      <summary>{fr ? 'Discuter d’une mission' : 'Discuss a mission'}</summary>
+                      <p>
+                        {fr
+                          ? 'Après ton retour, le conseiller te pose une question sur ton expérience. Tu peux passer la question et continuer les missions. Pour intégrer tes réponses au bilan, ouvre « Mes pistes ».'
+                          : 'After your reflection, the guide asks about your experience. You can skip the question and continue the missions. Open “My paths” to include your answers in the report.'}
+                      </p>
+                      <div className="suggestions">
+                        {session.attempts
+                          .filter((a) => !a.skipped)
+                          .map((a) => (
+                            <button
+                              key={a.missionId}
+                              disabled={busy}
+                              onClick={() =>
+                                send(undefined, { conversation: session, domain: a.missionId })
+                              }
+                            >
+                              {missions.find((m) => m.id === a.missionId)!.name[locale]}
+                            </button>
+                          ))}
+                      </div>
+                    </details>
+                  )}
                   {!session.messages.length && (
                     <div className="chat-intro">
                       <Compass size={32} weight="duotone" />

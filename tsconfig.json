@@ -33,7 +33,9 @@
     ".next-e2e/types/**/*.ts",
     ".next-e2e/dev/types/**/*.ts",
     ".next-build-check/types/**/*.ts",
-    ".next-build-check/dev/types/**/*.ts"
+    ".next-build-check/dev/types/**/*.ts",
+    ".next-guidance-build/types/**/*.ts",
+    ".next-guidance-build/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }

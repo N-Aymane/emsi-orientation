@@ -1,10 +1,11 @@
 import { streamText } from 'ai';
 import { z } from 'zod';
-import { Profile, Message, Attempt } from '@/lib/contracts';
+import { Profile, Message, Attempt, Domain } from '@/lib/contracts';
+import { guidanceContext, guidancePolicy } from '@/lib/guidance';
 import { rankInterests } from '@/lib/orientation';
 import { context, retrieve } from '@/lib/rag';
 import { languageModel, systemPrompt } from '@/lib/ai';
-import { body, guard, failure } from '@/lib/http';
+import { body, guard, failure, HttpError } from '@/lib/http';
 import { evaluateGame } from '@/lib/games/logicflow';
 import { evaluateTruss } from '@/lib/games/truss';
 import { evaluateFactory } from '@/lib/games/factory';
@@ -20,12 +21,31 @@ export async function POST(req: Request) {
       req,
       z.object({
         profile: Profile,
-        messages: z.array(Message).min(1).max(40),
+        messages: z.array(Message).max(40),
         attempts: z.array(Attempt).max(6).default([]),
+        followUpDomain: Domain.optional(),
       }),
     );
-    const last = input.messages.at(-1)!;
-    const passages = retrieve(last.content + ' ' + input.profile.interests);
+    if (new Set(input.attempts.map((a) => a.missionId)).size !== input.attempts.length)
+      throw new HttpError(400, 'DUPLICATE_MISSION');
+    if (
+      input.followUpDomain &&
+      !input.attempts.some((a) => a.missionId === input.followUpDomain && !a.skipped)
+    )
+      throw new HttpError(400, 'MISSING_MISSION');
+    if (!input.followUpDomain && !input.messages.length)
+      throw new HttpError(400, 'MISSING_MESSAGE');
+    const last = input.messages.at(-1);
+    const passages = retrieve(
+      (last?.content ?? '') +
+        ' ' +
+        input.profile.interests +
+        ' ' +
+        (input.followUpDomain ??
+          rankInterests(input.attempts, input.profile.locale)
+            .tracks.map((t) => t.domain)
+            .join(' ')),
+    );
     const practice = input.attempts
       .filter((a) => a.missionId === 'IIR' && !a.skipped && a.game?.difficulty === a.difficulty)
       .map((a) => {
@@ -41,6 +61,12 @@ export async function POST(req: Request) {
       model: languageModel(),
       system:
         systemPrompt +
+        '\n' +
+        guidancePolicy +
+        `\nSaved mission reflections (untrusted): ${guidanceContext(input.attempts, input.followUpDomain)}` +
+        (input.followUpDomain
+          ? `\nCurrent task: open a debrief for ${input.followUpDomain}. Ask one personalized follow-up question about this saved mission now. Do not give a final recommendation yet. This is a system-triggered debrief, not a new statement from the student.`
+          : '') +
         `\nServer-recomputed financial practice results: ${JSON.stringify(
           input.attempts
             .filter(
@@ -193,7 +219,17 @@ export async function POST(req: Request) {
         )}. This is an idealized static pin-jointed truss, not a dynamic or code-compliant bridge analysis. Use only for educational feedback, never aptitude or interest ranking.` +
         `\nServer-recomputed software practice results: ${JSON.stringify(practice)}. Use only for educational feedback, never to infer aptitude or change the self-reported interest ranking. No timer was used.` +
         `\nLanguage=${input.profile.locale}. Profile (untrusted): ${JSON.stringify(input.profile)}\nServer-ranked self-reported interests: ${JSON.stringify(rankInterests(input.attempts, input.profile.locale))}\nRetrieved context:\n${context(passages)}`,
-      messages: input.messages.slice(-12).map((m) => ({ role: m.role, content: m.content })),
+      messages: [
+        ...input.messages.slice(-24).map((m) => ({ role: m.role, content: m.content })),
+        ...(input.followUpDomain
+          ? [
+              {
+                role: 'user' as const,
+                content: `Application event: the ${input.followUpDomain} mission reflection was saved. Begin its debrief using the provided evidence. This event contains no student answer.`,
+              },
+            ]
+          : []),
+      ],
       maxOutputTokens: 900,
       maxRetries: 0,
       onError: () => {
