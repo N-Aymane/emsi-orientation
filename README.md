@@ -35,6 +35,12 @@ AI_BASE_URL=https://your-inference-server.example/v1
 
 L’endpoint doit supporter Chat Completions et le streaming SSE. En développement, une URL HTTP locale est acceptée. Depuis Vercel, utiliser un endpoint HTTPS accessible et authentifié; l’adresse `localhost` désigne le serveur Vercel, pas votre PC. Le PC doit rester allumé si le modèle y est servi. Le RAG et les missions restent inchangés.
 
+## Orchestration LangGraph
+
+`lib/guidance-graph.ts` orchestre le chatbot et le bilan avec LangGraph.js dans les fonctions Node.js de Next.js sur Vercel. Le graphe calcule les intérêts côté serveur, puis sélectionne le parcours adapté : question documentaire, débriefing d'une mission ou bilan expliqué. La recherche privilégie la question actuelle et complète, si nécessaire, les passages avec les questions précédentes et le profil. La génération utilise toujours le fournisseur configuré via l'AI SDK et le flux NDJSON existant. Le bilan déterministe reste disponible sans modèle ou après une panne du fournisseur.
+
+Le graphe est borné à 12 étapes par appel, avec les délais existants de 45 secondes pour le chat et 20 secondes pour la narration. Chaque requête reconstruit l'état à partir de la conversation validée. Le brouillon navigateur et la sauvegarde Supabase consentie assurent la continuité entre les appels. Aucun serveur LangGraph séparé, nouvelle variable d'environnement ou stockage de checkpoints supplémentaire n'est requis pour cette version.
+
 ## Sauvegarde et connexion
 
 1. Créer un projet Supabase et exécuter `supabase/schema.sql` dans un projet neuf. Ce script est un bootstrap à exécuter une seule fois; pour un projet existant, créer et revoir une migration avant application.

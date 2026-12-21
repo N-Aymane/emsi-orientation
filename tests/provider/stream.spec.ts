@@ -35,6 +35,16 @@ test('Provider failures become explicit stream errors', async ({ request }) => {
   const r = await request.post('/api/chat', { data: payload('test-provider-failure') });
   expect(await r.text()).toContain('GENERATION_INTERRUPTED');
 });
+
+test('A short follow-up retrieves context from earlier student questions', async ({ request }) => {
+  const data = payload('What is geotechnics?');
+  data.messages.push({ id: crypto.randomUUID(), role: 'user', content: 'Yes', sourceIds: [] });
+  const response = await request.post('/api/chat', { data });
+  expect(await response.text()).toContain('"type":"done"');
+  const capture = await (await request.get('http://127.0.0.1:4011/inspect')).json();
+  expect(capture.messages[0].content).toMatch(/Retrieved context:[\s\S]*geotechn/i);
+  expect(capture.messages.at(-1).content).toBe('Yes');
+});
 test('Server narrative does not modify deterministic rankings', async ({ request }) => {
   const c = newConversation();
   const r = await request.post('/api/orientation', {
@@ -57,6 +67,31 @@ test('Server narrative does not modify deterministic rankings', async ({ request
   expect(report.tracks[0].interest).toBe(5);
   expect(report.model).toBe('test-model');
   expect(report.narrative).toContain('Test fixture');
+});
+
+test('A failed explanation preserves the ranked report', async ({ request }) => {
+  const c = newConversation();
+  const response = await request.post('/api/orientation', {
+    data: {
+      ...payload('test-provider-failure'),
+      profile: c.profile,
+      attempts: [
+        {
+          missionId: 'GC',
+          difficulty: 'bac',
+          answers: [],
+          helpUsed: false,
+          skipped: false,
+          reflection: { enjoyment: 4, curiosity: null, repeat: null },
+        },
+      ],
+    },
+  });
+  expect(response.status()).toBe(200);
+  const report = await response.json();
+  expect(report.tracks[0].interest).toBe(4);
+  expect(report.model).toBe('rules-v1');
+  expect(report.narrative).toBe('');
 });
 
 test('Mission debrief receives saved design, feedback and recomputed diagnostics', async ({
