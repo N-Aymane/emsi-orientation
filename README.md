@@ -22,7 +22,7 @@ Les dépendances sont verrouillées. Next.js installé : 16.4.6. Si Turbopack ne
 
 ## Configurer le modèle
 
-Dans `.env.local`, renseigner `AI_PROVIDER=google`, `AI_API_KEY` et `AI_MODEL` avec un modèle texte disponible sur votre compte Google AI Studio. Consulter le [catalogue officiel](https://ai.google.dev/gemini-api/docs/models). Aucun identifiant de modèle n’est choisi implicitement et aucune clé ne doit commencer par `NEXT_PUBLIC_`.
+Dans `.env.local`, renseigner `AI_PROVIDER=google`, `AI_MODEL=gemini-4-hydrogen` et `AI_API_KEY` avec une clé ayant accès à Gemini 4 Hydrogen sur votre compte Google AI Studio. Consulter le [catalogue officiel](https://ai.google.dev/gemini-api/docs/models). Le modèle reste configurable et aucune clé ne doit commencer par `NEXT_PUBLIC_`.
 
 Pour un modèle fine-tuné :
 

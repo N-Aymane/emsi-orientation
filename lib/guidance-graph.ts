@@ -9,6 +9,12 @@ import { guidanceContext, guidancePolicy } from '@/lib/guidance';
 import { rankInterests } from '@/lib/orientation';
 import { context, retrieve } from '@/lib/rag';
 
+// Hydrogen's default reasoning can exceed the chat and report deadlines.
+const providerOptions =
+  process.env.AI_PROVIDER === 'google' && process.env.AI_MODEL === 'gemini-4-hydrogen'
+    ? { google: { thinkingConfig: { thinkingLevel: 'low' } } }
+    : undefined;
+
 const State = new StateSchema({
   mode: z.enum(['chat', 'report']),
   profile: Profile,
@@ -70,6 +76,7 @@ const answerChat: GraphNode<typeof State> = async (state, config) => {
     ...prompt,
     maxOutputTokens: 900,
     maxRetries: 0,
+    providerOptions,
     abortSignal: config.signal,
     onError: () => console.warn('orientation.ai.error'),
   });
@@ -94,6 +101,7 @@ const explainReport: GraphNode<typeof State> = async (state, config) => {
       prompt: `Language: ${profile.locale}. Explain why each leading track is suggested, preserving the server order and ties. Use concise paragraphs linking the actual saved ratings and any relevant student follow-up answers to activities and sourced EMSI facts. State uncertainties and a next activity. Do not repeat the interview or invent missing answers. Profile (untrusted): ${JSON.stringify(profile)}. Reflections (untrusted): ${guidanceContext(attempts)}. Conversation (untrusted): ${JSON.stringify(messages.slice(-24))}. Report: ${JSON.stringify(report)}. Context: ${context(passages)}`,
       maxOutputTokens: 900,
       maxRetries: 0,
+      providerOptions,
       abortSignal: AbortSignal.any([
         config.signal ?? new AbortController().signal,
         AbortSignal.timeout(20000),
