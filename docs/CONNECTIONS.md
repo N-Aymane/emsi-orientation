@@ -5,10 +5,11 @@ Configuration locale effectuée le 16 novembre 2026. Les clés restent dans `.en
 ## Gemini
 
 - Fournisseur : Google Gemini.
-- Modèle configuré localement : `gemini-4-hydrogen`.
+- Modèle configuré localement et en production : `gemini-4-hydrogen`.
 - Le 16 novembre, `gemini-2.5-flash` avait été vérifié par un vrai appel de génération puis par `/api/chat` avec une question sur la géotechnique : réponse complète, références documentaires et flux terminé.
 - Les essais de génération avec `gemini-3.8-flash` avaient expiré. La disponibilité de Gemini 4 Hydrogen dépend de l'accès accordé à la clé API actuelle.
 - Le 23 décembre, l'API a confirmé l'accès au modèle `gemini-4-hydrogen` (HTTP 200 pour ses métadonnées). Après des délais dépassés et une erreur HTTP 503, une génération en français a réussi avec le niveau de réflexion `low` en 2,5 secondes. Le graphe utilise ce réglage pour le chat et le bilan sous Gemini 4 Hydrogen.
+- Les trois parcours LangGraph ont également produit des réponses avec ce modèle sur Vercel. Des échecs intermittents ont motivé une tentative supplémentaire pour les erreurs réessayables et un budget de 4 096 jetons pour la réflexion et la réponse, dans les délais existants.
 - Remplacer la clé partagée dans le chat dans Google AI Studio, puis mettre à jour `AI_API_KEY` dans `.env.local`. Ne pas publier cette clé.
 
 ## Supabase

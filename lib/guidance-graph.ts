@@ -9,11 +9,14 @@ import { guidanceContext, guidancePolicy } from '@/lib/guidance';
 import { rankInterests } from '@/lib/orientation';
 import { context, retrieve } from '@/lib/rag';
 
-// Hydrogen's default reasoning can exceed the chat and report deadlines.
-const providerOptions =
-  process.env.AI_PROVIDER === 'google' && process.env.AI_MODEL === 'gemini-4-hydrogen'
-    ? { google: { thinkingConfig: { thinkingLevel: 'low' } } }
-    : undefined;
+// Leave room for Hydrogen's reasoning while keeping the existing deadlines.
+const isHydrogen =
+  process.env.AI_PROVIDER === 'google' && process.env.AI_MODEL === 'gemini-4-hydrogen';
+const providerOptions = isHydrogen
+  ? { google: { thinkingConfig: { thinkingLevel: 'low' } } }
+  : undefined;
+const maxOutputTokens = isHydrogen ? 4096 : 900;
+const maxRetries = isHydrogen ? 1 : 0;
 
 const State = new StateSchema({
   mode: z.enum(['chat', 'report']),
@@ -74,8 +77,8 @@ const answerChat: GraphNode<typeof State> = async (state, config) => {
   const result = streamText({
     model: languageModel(),
     ...prompt,
-    maxOutputTokens: 900,
-    maxRetries: 0,
+    maxOutputTokens,
+    maxRetries,
     providerOptions,
     abortSignal: config.signal,
     onError: () => console.warn('orientation.ai.error'),
@@ -84,10 +87,15 @@ const answerChat: GraphNode<typeof State> = async (state, config) => {
     type: 'sources',
     ids: [...new Set(state.passages.flatMap((passage) => passage.sourceIds))],
   });
+  let hasText = false;
   for await (const part of result.fullStream) {
-    if (part.type === 'text-delta') config.writer?.({ type: 'delta', text: part.text });
+    if (part.type === 'text-delta') {
+      hasText ||= Boolean(part.text.trim());
+      config.writer?.({ type: 'delta', text: part.text });
+    }
     if (part.type === 'error' || part.type === 'abort') throw new Error('PROVIDER_ERROR');
   }
+  if (!hasText) throw new Error('EMPTY_GENERATION');
   return {};
 };
 
@@ -99,15 +107,15 @@ const explainReport: GraphNode<typeof State> = async (state, config) => {
       model: languageModel(),
       system: systemPrompt + '\n' + guidancePolicy,
       prompt: `Language: ${profile.locale}. Explain why each leading track is suggested, preserving the server order and ties. Use concise paragraphs linking the actual saved ratings and any relevant student follow-up answers to activities and sourced EMSI facts. State uncertainties and a next activity. Do not repeat the interview or invent missing answers. Profile (untrusted): ${JSON.stringify(profile)}. Reflections (untrusted): ${guidanceContext(attempts)}. Conversation (untrusted): ${JSON.stringify(messages.slice(-24))}. Report: ${JSON.stringify(report)}. Context: ${context(passages)}`,
-      maxOutputTokens: 900,
-      maxRetries: 0,
+      maxOutputTokens,
+      maxRetries,
       providerOptions,
       abortSignal: AbortSignal.any([
         config.signal ?? new AbortController().signal,
         AbortSignal.timeout(20000),
       ]),
     });
-    return { report: { ...report, narrative: text, model: process.env.AI_MODEL! } };
+    return text.trim() ? { report: { ...report, narrative: text, model: process.env.AI_MODEL! } } : {};
   } catch {
     // The ranking is available even if the explanation provider fails.
     return {};
